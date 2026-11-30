@@ -33,9 +33,9 @@ class GithubAuthFlowTest extends TestCase
     public function testCallbackRouteStoresUserAndRedirectsHome(): void
     {
         $user = (new User())->setToken('token')->setRaw(['login' => 'alice']);
-        $provider = $this->createMock(GithubProvider::class);
+        $provider = $this->createStub(GithubProvider::class);
         $provider->method('user')->willReturn($user);
-        $manager = $this->createMock(SocialiteManager::class);
+        $manager = $this->createStub(SocialiteManager::class);
         $manager->method('buildProvider')->willReturn($provider);
         $this->app->instance(SocialiteManager::class, $manager);
 
