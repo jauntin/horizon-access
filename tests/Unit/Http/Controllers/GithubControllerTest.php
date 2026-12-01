@@ -23,11 +23,11 @@ class GithubControllerTest extends TestCase
 
     public function testRedirect(): void
     {
-        $provider = $this->createMock(GithubProvider::class);
+        $provider = $this->createStub(GithubProvider::class);
         $provider->method('scopes')->willReturnSelf();
         $provider->method('redirect')->willReturn(redirect('/mocked_redirect'));
 
-        $manager = $this->createMock(SocialiteManager::class);
+        $manager = $this->createStub(SocialiteManager::class);
         $manager->method('buildProvider')->willReturn($provider);
 
         $controller = new GithubController($manager);
@@ -41,10 +41,10 @@ class GithubControllerTest extends TestCase
         $socialiteUser = new SocialiteUser();
         $socialiteUser->id = 123;
 
-        $provider = $this->createMock(GithubProvider::class);
+        $provider = $this->createStub(GithubProvider::class);
         $provider->method('user')->willReturn($socialiteUser);
 
-        $manager = $this->createMock(SocialiteManager::class);
+        $manager = $this->createStub(SocialiteManager::class);
         $manager->method('buildProvider')->willReturn($provider);
 
         Config::set('horizon-access.session-key', 'session-key');
@@ -61,10 +61,10 @@ class GithubControllerTest extends TestCase
     #[DataProvider(methodName: 'callbackErrorDataProvider')]
     public function testCallbackError($exception): void
     {
-        $provider = $this->createMock(GithubProvider::class);
+        $provider = $this->createStub(GithubProvider::class);
         $provider->method('user')->willThrowException($exception);
 
-        $manager = $this->createMock(SocialiteManager::class);
+        $manager = $this->createStub(SocialiteManager::class);
         $manager->method('buildProvider')->willReturn($provider);
 
         Log::shouldReceive('info')->with($exception->getMessage());
