@@ -15,17 +15,13 @@ Middleware group name must differ from `horizon`: old default `horizon` conflict
 
 ## Commands
 
-Run inside app container at `/workspace/horizon-access`:
-
 - `composer test`
 - `composer analyze` (Pint check, then PHPStan level 8 via Larastan on `src`)
-
-`composer.lock` and `vendor/` gitignored. "Composer detected issues in your platform" error = `vendor/` built on different PHP. Run `composer update` in container.
 
 ## Tests and CI
 
 Tests never hit GitHub. Mock `SocialiteManager`/`GithubProvider`, fake GitHub API with `Http::fake`.
 
-CI (`.github/workflows/main.yml`, GitHub-hosted runners + `shivammathur/setup-php`) run PHPUnit on every PHP × Laravel pair with both `--prefer-lowest` and `--prefer-stable`. Code must work on lowest versions `composer.json` allow. CI run Pint check only, no auto-fix: run `vendor/bin/pint` before push.
+CI run PHPUnit on every PHP × Laravel pair with both `--prefer-lowest` and `--prefer-stable`. Code must work on lowest versions `composer.json` allow. CI run Pint check only, no auto-fix: run `vendor/bin/pint` before push.
 
 Pint (`pint.json`) is formatter. `phpcs.xml` and `.styleci.yml` are legacy, no script or CI use them.
